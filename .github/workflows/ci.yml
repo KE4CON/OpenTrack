@@ -1,0 +1,48 @@
+# Build and test every pull request and every push to main on Windows, macOS and Linux
+# (KE4CON Engineering Standard, QA.md: zero warnings and all tests green on all three).
+#
+# Builds the web app, the API and the three test projects with warnings treated as errors, then
+# runs every test. The .NET MAUI desktop app (src/OpenTrack.Desktop) is NOT built here: it needs
+# the MAUI workload, which the hosted runners do not have by default — see docs/internal/audit/FINDINGS.md.
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    name: Build and Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Build (warnings are errors)
+        shell: bash
+        run: |
+          for p in src/OpenTrack.Web/OpenTrack.Web.csproj src/OpenTrack.API/OpenTrack.API.csproj \
+                   tests/OpenTrack.Core.Tests/OpenTrack.Core.Tests.csproj \
+                   tests/OpenTrack.API.Tests/OpenTrack.API.Tests.csproj \
+                   tests/OpenTrack.Web.Tests/OpenTrack.Web.Tests.csproj; do
+            dotnet build "$p" -c Release -warnaserror -nologo || exit 1
+          done
+
+      - name: Test
+        shell: bash
+        run: |
+          for p in tests/*/*.Tests.csproj; do
+            dotnet test "$p" -c Release --no-build --nologo || exit 1
+          done
