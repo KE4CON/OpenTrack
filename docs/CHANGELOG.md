@@ -8,7 +8,7 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ## 2026-12-12
 
-### The manuals as PDFs and on the web (PR #N)
+### The manuals as PDFs and on the web (PR #42)
 
 - **PDFs:** the Installation Guide, User Manual and Programming Guide are now published as printable PDFs
   beside the Word files, with real page numbers on the Contents page. All the finished guides are now in
