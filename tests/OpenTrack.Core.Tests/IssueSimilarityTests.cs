@@ -26,7 +26,7 @@ public class IssueSimilarityTests
         Assert.DoesNotContain("the", words);   // stopword
         Assert.DoesNotContain("app", words);   // stopword
         Assert.DoesNotContain("when", words);  // stopword
-        Assert.Single(words.Where(w => w == "crash")); // de-duplicated, case-insensitive
+        Assert.Single(words, w => w == "crash"); // de-duplicated, case-insensitive
     }
 
     [Theory]

@@ -46,6 +46,24 @@ Scope: <what was covered — and any cap on it>.
 
 ## Sessions
 
+### 2026-12-12 — Pass 2 step 1: automatic checks, security updates, zero warnings
+Scope: build + test on Linux with `-warnaserror` (Release); package vulnerability audit. Not covered: the
+.NET MAUI desktop app (needs the MAUI workload), Windows/macOS runs before CI, the Docker image, the docs.
+- ☑ No build or test CI at all (only the standard-version check). — `.github/workflows/ci.yml`: Web, API and
+  the three test projects on Windows, macOS and Linux, warnings as errors, then every test.
+- ☑ **Security:** `Microsoft.Extensions.Identity.Core` 10.0.10 has GHSA-fq9x-gv3c-8fxr (high) and
+  GHSA-47j5-f64q-w7xc (moderate); `Microsoft.AspNetCore.Identity.EntityFrameworkCore` 10.0.10 has the
+  moderate one. Every 10.0.x up to 10.0.15 is flagged; 10.0.16 is the first without (NuGet registration data
+  and `dotnet list package --vulnerable` agree; GitHub's advisory pages were not reachable here). — All
+  Microsoft 10.0.10 packages moved together to 10.0.16; `SQLitePCLRaw.bundle_e_sqlite3` 2.1.12 → 2.1.14 and
+  `Microsoft.OpenApi` 2.11.0 → 2.13.0 (required by them).
+- ☑ No test of the loaded native SQLite version (STACK-DOTNET, CVE-2025-6965). — `NativeSqliteVersionTests`.
+- ☑ Build warnings: CS8602 in `SlaPolicy.razor` (form drawn before its model could be null — now drawn only
+  once it exists); BL0008 in `Automation.razor` (a form-bound property with an initializer can be reset to
+  null by a form post — initializer moved to `OnParametersSetAsync`); xUnit2031 and xUnit1031 in two tests.
+  Not covered by a new test: the BL0008 post-back path (no component test harness in the repo yet).
+- ☐ The MAUI desktop app is not built by CI.
+
 ### 2026-12-12 — Registered under the standard 1.2.2 (Pass 1; tier: Full, provisional)
 Registration only: `standards/`, the CLAUDE.md import, this ledger, the changelog and the version check. Not covered: everything else.
 - ☐ Adoption audit (Pass 2): compare the project with each document in `standards/`, fill in the audit hooks above, record each gap here.

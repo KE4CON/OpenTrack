@@ -174,10 +174,12 @@ else
     // Null on a GET (or a different form's post) — populated only when THIS form was submitted. That lets
     // us safely prefill from the ?edit query on GET without clobbering a real submission.
     [SupplyParameterFromForm(FormName = "saveRule")] private RuleModel? saveModel { get; set; }
-    [SupplyParameterFromForm(FormName = "delete")] private Empty deleteModel { get; set; } = new();
+    // No initializer: a form post may set this to null (Blazor rule BL0008), so it is filled in below instead.
+    [SupplyParameterFromForm(FormName = "delete")] private Empty? deleteModel { get; set; }
 
     protected override async Task OnParametersSetAsync()
     {
+        deleteModel ??= new();
         var project = await Data.GetProjectAsync(Id);
         projectName = project?.Name;
         canManage = (await Data.GetProjectMemberDetailsAsync(Id)).Count > 0;

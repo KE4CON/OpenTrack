@@ -14,7 +14,7 @@
 {
     <div class="alert alert-warning">You need the Manager role on this project to set SLA targets.</div>
 }
-else
+else if (model is not null) @* seeded in OnParametersSetAsync; drawn only once it exists *@
 {
     <p class="text-muted">
         Set how long a <strong>new issue</strong> of each priority may stay open before it "breaches" its

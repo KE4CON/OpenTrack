@@ -100,7 +100,7 @@ public sealed class WebhookTests : IDisposable
 
         var completed = await Task.WhenAny(handler.Done.Task, Task.Delay(5000));
         Assert.Same(handler.Done.Task, completed); // the (active) hook fired
-        var (url, body) = handler.Done.Task.Result;
+        var (url, body) = await handler.Done.Task;
         Assert.Equal("https://example.com/hook", url); // the ACTIVE hook, not the inactive one
         Assert.Contains(mustContain, body);
         Assert.Contains("Engine explodes", body);
