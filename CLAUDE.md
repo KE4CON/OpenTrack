@@ -236,7 +236,7 @@ Keep these in mind — the PDF in `docs/` predates them:
   - **This file** — §5 Current status and §6 Decisions log (and any affected section).
   - **`docs/`** — the relevant `docs/guides/*.md`, the per-chapter-JSON books
     (`docs/*/chapters/*.json`, then rebuild the `.docx`/`.md` via each book's `build.py` /
-    `guide_build.py`), and **`docs/planning/V2_ROADMAP.md`** (strike/mark shipped items ✅ DONE).
+    `build.py`), and **`docs/planning/V2_ROADMAP.md`** (strike/mark shipped items ✅ DONE).
   - Keep the **test count** in §5 accurate when tests are added.
   This is a convention (followed, not auto-enforced); a CI check/hook could enforce it later.
 
@@ -251,7 +251,11 @@ All **three core books exist and are committed**: **Installation Guide**, **User
   living source of truth**; the styled `.docx` / PDF is generated from **per-chapter JSON**
   (`chapters/*.json` + a `build.py`) — see the house standards at the bottom of this file.
 - **Locations:** `docs/installation-guide/`, `docs/user-manual/`, `docs/programming-guide/`
-  (each with its `chapters/` pipeline). Additional docs: `docs/guides/` (AI_ASSIST, DEPLOYMENT,
+  (each with its `chapters/` pipeline and `build.py`); the house style and PDF maker in
+  `docs/docs_generators/`; the finished .docx + .pdf in `docs/published/`. Rebuild everything with
+  `python docs/build_all.py` (`--no-pdf` skips PDFs; `--check` is the CI drift guard). Web manual:
+  `docs/build_reader.py` → https://ke4con.github.io/OpenTrack/ via `.github/workflows/pages.yml`
+  (one-time owner step: Settings → Pages → Source: GitHub Actions). Additional docs: `docs/guides/` (AI_ASSIST, DEPLOYMENT,
   DOCKER, MANTISBT_IMPORT, PUBLIC_TICKETS, TABLET_AND_NETWORK_ACCESS), `docs/outreach/`
   (OPENTRACK_VS_MANTISBT, PRODUCT_LISTING), `docs/internal/` (AUDIT_2026-08-10).
 - Also plan for lightweight **in-app help** (contextual tips) as a separate, later nicety.

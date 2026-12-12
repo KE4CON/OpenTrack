@@ -70,6 +70,6 @@ to lock the voice for approval before the rest are generated (same process the A
 
 ## Build plan
 Same source-driven pipeline as the other guides: chapters are validated JSON under `chapters/*.json`;
-`guide_build.py` emits Markdown (source of truth) + a styled `.docx`. Blocks reuse the shared renderer
+`build.py` emits Markdown (source of truth) + a styled `.docx`. Blocks reuse the shared renderer
 (`h1/h2/p/steps/bullets/callout/code/table`), so the book looks and reads like the User Manual.
 Generate §8 first, lock the voice, then batch the rest.

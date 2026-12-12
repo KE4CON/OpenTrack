@@ -2,7 +2,7 @@
 
 *How and why the code works — a maintainer's field guide, in plain language.*
 
-*Generated August 24, 2026 · Markdown is the living source of truth.*
+*Generated December 12, 2026 · Markdown is the living source of truth.*
 
 
 ---

@@ -434,3 +434,6 @@ FodyWeavers.xsd
 
 # OpenTrack local SQLite database
 *.db
+
+# Web manuals reader — built fresh by .github/workflows/pages.yml, never committed
+docs/reader/

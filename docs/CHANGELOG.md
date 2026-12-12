@@ -8,6 +8,16 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ## 2026-12-12
 
+### The manuals as PDFs and on the web (PR #N)
+
+- **PDFs:** the Installation Guide, User Manual and Programming Guide are now published as printable PDFs
+  beside the Word files, with real page numbers on the Contents page. All the finished guides are now in
+  `docs/published/`.
+- **On the web:** once switched on, the three guides and this change log are published as one web page at
+  https://ke4con.github.io/OpenTrack/, readable on a computer, phone or tablet and rebuilt on every change.
+- **One command rebuilds every guide** (`python docs/build_all.py`), and every proposed change is now also
+  checked to make sure the guides were rebuilt from their source.
+
 ### Security updates, automatic checks on every change, and no build warnings (PR #41)
 
 - **Security:** the sign-in packages OpenTrack uses had two published security advisories (one rated high).
