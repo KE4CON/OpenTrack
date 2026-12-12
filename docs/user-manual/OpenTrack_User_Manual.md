@@ -2,7 +2,7 @@
 
 *Every feature, explained and step by step — in plain language.*
 
-*Generated August 24, 2026 · Markdown is the living source of truth.*
+*Generated December 12, 2026 · Markdown is the living source of truth.*
 
 
 ---
@@ -113,6 +113,9 @@ Here is the full left-navigation menu you see once signed in to the **web app**,
 | **Users** | The instance-wide account list. This item appears **only for Administrators**. |
 | **(your email)** | Your account page, where you manage your password, passkeys, and email. |
 | **Logout** / **Sign out** | Ends your session and returns you to the Log in page. |
+| **Help → User Manual (online)** | Opens this manual on the web in a new browser tab — always the current version, readable on a computer, tablet or phone. The **Help** heading and its three entries show to everyone, signed in or not. |
+| **Help → What's new** | Opens the change log on the web at its newest entry: what changed in OpenTrack recently, and why. |
+| **Help → About OpenTrack** | Shows the version number, the copyright and license (GNU Affero General Public License version 3), and links to the manual and the source code. |
 
 > **YOUR ROLE DECIDES WHAT YOU SEE** — OpenTrack only shows you the buttons your **role** allows. A Reporter sees the controls to file and comment on issues; a Manager also sees a project's Settings; an Administrator sees everything, including the **Users** menu item. So if a button described in this manual isn't on your screen, it's almost always because your role doesn't include it — see the *People & Roles* chapter. The same is true of optional features (AI, Git, SLAs, public intake): their buttons only appear once someone turns them on.
 

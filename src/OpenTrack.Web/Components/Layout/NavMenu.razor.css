@@ -103,3 +103,13 @@
         overflow-y: auto;
     }
 }
+
+/* The Help heading: readable on the dark sidebar, smaller than the links under it. */
+.nav-heading {
+    display: block;
+    padding: 0.5rem 0.75rem 0.25rem;
+    color: #c7d6e8;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}

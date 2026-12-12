@@ -262,6 +262,18 @@
           [
             "**Logout** / **Sign out**",
             "Ends your session and returns you to the Log in page."
+          ],
+          [
+            "**Help → User Manual (online)**",
+            "Opens this manual on the web in a new browser tab — always the current version, readable on a computer, tablet or phone. The **Help** heading and its three entries show to everyone, signed in or not."
+          ],
+          [
+            "**Help → What's new**",
+            "Opens the change log on the web at its newest entry: what changed in OpenTrack recently, and why."
+          ],
+          [
+            "**Help → About OpenTrack**",
+            "Shows the version number, the copyright and license (GNU Affero General Public License version 3), and links to the manual and the source code."
           ]
         ],
         "widths": [
