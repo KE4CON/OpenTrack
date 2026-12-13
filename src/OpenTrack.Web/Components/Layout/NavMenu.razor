@@ -1,11 +1,12 @@
 ﻿@implements IDisposable
 
+@using OpenTrack.Core
 @inject NavigationManager NavigationManager
 @inject OpenTrack.UI.Services.IOpenTrackDataService Data
 
 <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
-        <a class="navbar-brand" href="">OpenTrack.Web</a>
+        <a class="navbar-brand" href="">OpenTrack</a>
     </div>
 </div>
 
@@ -125,6 +126,27 @@
                 </div>
             </NotAuthorized>
         </AuthorizeView>
+
+        @* Help — for everyone, signed in or not (KE4CON Engineering Standard: User Manual (online),
+           What's new, About, in this order; HelpMenuTests fails the build if any goes missing). *@
+        <div class="nav-item px-3 mt-2" id="help-menu">
+            <span class="nav-heading">Help</span>
+        </div>
+        <div class="nav-item px-3">
+            <a class="nav-link" href="@AppInfo.ManualUrl" target="_blank" rel="noopener">
+                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> User Manual (online)
+            </a>
+        </div>
+        <div class="nav-item px-3">
+            <a class="nav-link" href="@AppInfo.WhatsNewUrl" target="_blank" rel="noopener">
+                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> What's new
+            </a>
+        </div>
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="about">
+                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> About OpenTrack
+            </NavLink>
+        </div>
     </nav>
 </div>
 

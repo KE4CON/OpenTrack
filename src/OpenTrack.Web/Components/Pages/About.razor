@@ -1,0 +1,17 @@
+@page "/about"
+@using OpenTrack.Core
+
+<PageTitle>About OpenTrack</PageTitle>
+
+<h3>About @AppInfo.Name</h3>
+<p class="text-muted">Version @AppInfo.Version()</p>
+
+<p>@AppInfo.Copyright</p>
+<p>@AppInfo.LicenseNotice</p>
+
+<ul>
+    <li><a href="@AppInfo.ManualUrl" target="_blank" rel="noopener">User Manual (online)</a></li>
+    <li><a href="@AppInfo.WhatsNewUrl" target="_blank" rel="noopener">What's new</a></li>
+    <li><a href="@AppInfo.SourceUrl" target="_blank" rel="noopener">Source code</a></li>
+    <li><a href="@AppInfo.LicenseUrl" target="_blank" rel="noopener">GNU Affero General Public License v3</a></li>
+</ul>

@@ -8,6 +8,14 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ## 2026-12-12
 
+### A Help section in the menu, and an About page (PR #43)
+
+- **Help** now appears at the bottom of the left menu for everyone, signed in or not, with three entries:
+  **User Manual (online)** (this manual on the web, always current), **What's new** (this change log) and
+  **About OpenTrack** (version, copyright, license and a link to the source code).
+- The name at the top of the menu now reads **OpenTrack** instead of "OpenTrack.Web".
+- A new automatic test fails the build if any Help entry goes missing or moves out of order.
+
 ### The manuals as PDFs and on the web (PR #42)
 
 - **PDFs:** the Installation Guide, User Manual and Programming Guide are now published as printable PDFs

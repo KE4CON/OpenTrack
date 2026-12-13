@@ -46,6 +46,17 @@ Scope: <what was covered — and any cap on it>.
 
 ## Sessions
 
+### 2026-12-12 — Pass 2 step 3: Help menu (DOCUMENTATION "Manuals on the web", QA)
+Scope: the web app (`src/OpenTrack.Web`). Not covered: the .NET MAUI desktop shell (`src/OpenTrack.Desktop`),
+which is not built here or in CI.
+- ☑ No Help menu, no About page, no version or license shown in the program (the AGPL also expects network
+  users to be offered the source). — Help section at the end of the left navigation (outside every sign-in
+  check): User Manual (online), What's new, About OpenTrack; `/about` page; `OpenTrack.Core.AppInfo` holds
+  the addresses, copyright, license notice and version. Test: `HelpMenuTests` (5 tests).
+- ☑ The menu title read "OpenTrack.Web" (project-template leftover). — Now "OpenTrack".
+- ☐ The desktop shell has no Help section. Open: add it when the desktop app is next built on a machine
+  with the MAUI workload (same entries, same `AppInfo`).
+
 ### 2026-12-12 — Pass 2 step 2: the documentation pipeline (M10 docs against the standard's layout)
 Scope: the three guides' build, location, PDFs, drift guard and web publishing, against
 `standards/DOCUMENTATION.md` and WORKFLOW §5. Not covered: the guides' content (accuracy against the
