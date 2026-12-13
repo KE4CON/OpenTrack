@@ -2,7 +2,7 @@
 
 *Every feature, explained and step by step — in plain language.*
 
-*Generated December 12, 2026 · Markdown is the living source of truth.*
+*Generated December 13, 2026 · Markdown is the living source of truth.*
 
 
 ---

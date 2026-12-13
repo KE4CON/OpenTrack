@@ -7,9 +7,10 @@ Installation Guide) is generated from the same chapter JSON. Chapters are valida
 (or nested under a "chapter" key). Blocks reuse the shared renderer (h1/h2/p/steps/bullets/callout/
 code/table), so this book looks and reads like the other OpenTrack documents.
 
-Run:  python guide_build.py     -> writes ../guides/OpenTrack_Programming_Guide.docx
+Run:  python build.py     -> writes ../published/OpenTrack_Programming_Guide.docx (+ .pdf)
                                      and ./PROGRAMMING_GUIDE.md
 Env:  GUIDE_OUT overrides the .docx path (used when Word has the file locked).
+      GUIDE_NO_PDF=1 skips the PDF (python ../build_all.py --no-pdf sets it).
 """
 import os
 import sys
@@ -19,8 +20,9 @@ import re
 import datetime
 
 HERE = os.path.dirname(__file__)
-sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "..", "docs_generators")))
+sys.path.insert(0, os.path.abspath(os.path.join(HERE, "..", "docs_generators")))
 import style as S  # noqa: E402
+import make_pdf  # noqa: E402
 from docx.shared import Pt  # noqa: E402
 
 
@@ -136,7 +138,7 @@ def build_docx(chapters):
     for number, (_order, ch) in enumerate(chapters, 1):
         S.render_chapter(doc, ch, number)
     out = os.environ.get("GUIDE_OUT") or os.path.join(
-        HERE, "..", "guides", "OpenTrack_Programming_Guide.docx")
+        HERE, "..", "published", "OpenTrack_Programming_Guide.docx")
     out = os.path.abspath(out)
     doc.save(out)
     return out
@@ -152,6 +154,9 @@ def main():
     with open(md_path, "w", encoding="utf-8") as f:
         f.write(md)
     docx_path = build_docx(chapters)
+    # The printable PDF beside the .docx (house pipeline; GUIDE_NO_PDF=1 skips it, as build_all --no-pdf does).
+    if not os.environ.get("GUIDE_NO_PDF"):
+        make_pdf.convert([docx_path])
     print(f"OK — {len(chapters)} chapter(s)")
     print(f"  Markdown: {md_path}")
     print(f"  Word:     {docx_path}")

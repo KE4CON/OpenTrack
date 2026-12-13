@@ -57,6 +57,26 @@ which is not built here or in CI.
 - ☐ The desktop shell has no Help section. Open: add it when the desktop app is next built on a machine
   with the MAUI workload (same entries, same `AppInfo`).
 
+### 2026-12-12 — Pass 2 step 2: the documentation pipeline (M10 docs against the standard's layout)
+Scope: the three guides' build, location, PDFs, drift guard and web publishing, against
+`standards/DOCUMENTATION.md` and WORKFLOW §5. Not covered: the guides' content (accuracy against the
+program), screenshots (step 4), the Help menu (step 3), the hand-written guides in `docs/guides/`.
+- ☑ Guides written to `docs/guides/` instead of `docs/published/`; the house style lived in a root
+  `docs_generators/`; the Programming Guide's builder was `guide_build.py`. — Moved to the standard layout
+  (`docs/published/`, `docs/docs_generators/`, `build.py`).
+- ☑ No PDFs (the standard publishes every guide as .docx and .pdf). — Each `build.py` now writes the PDF
+  through the standard's `make_pdf.py` template (Word on Windows, LibreOffice elsewhere; Contents page with
+  real page numbers). The PDFs in this PR were made with LibreOffice on Linux (fonts substituted); rebuild
+  them on Windows with Word before a release.
+- ☑ No single rebuild command and no drift guard. — `docs/build_all.py` (template); CI job "Docs regenerated
+  from source" runs `--check`. Test: the CI job itself.
+- ☑ Manuals not on the web. — `docs/build_reader.py` + `pages.yml` (templates), `docs/reader.json`. Owner
+  step: Settings → Pages → Source: GitHub Actions.
+- ☑ README stated a test count (263) that had gone stale (271 after step 1). — Replaced with a statement that
+  cannot go stale (built with zero warnings and tested on three systems for every change).
+- ☐ No Changelog .docx/.pdf (WORKFLOW §5 manifest lists one) — the web manual already shows the changelog;
+  not built in SDS Studio either. Open: decide whether the standard still wants it.
+
 ### 2026-12-12 — Pass 2 step 1: automatic checks, security updates, zero warnings
 Scope: build + test on Linux with `-warnaserror` (Release); package vulnerability audit. Not covered: the
 .NET MAUI desktop app (needs the MAUI workload), Windows/macOS runs before CI, the Docker image, the docs.

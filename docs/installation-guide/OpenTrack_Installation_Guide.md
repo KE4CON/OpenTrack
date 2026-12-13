@@ -2,7 +2,7 @@
 
 *Set up the server, the Windows & macOS apps, tablets, and local AI — step by step, in plain language.*
 
-*Generated August 24, 2026 · Markdown is the living source of truth.*
+*Generated December 12, 2026 · Markdown is the living source of truth.*
 
 
 ---
