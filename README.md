@@ -12,7 +12,7 @@ OpenTrack is an open-source issue tracker inspired by [MantisBT](https://www.man
 
 ## Project status
 
-**v1 is complete and security-audited.** The core tracker, the shared per-project authorization layer, and the full MantisBT-parity feature set are built and covered by an automated test suite (0 build errors; 263 tests passing). AI-assist and email intake are opt-in and off by default. Candidate features for the next round are tracked in [docs/planning/V2_ROADMAP.md](docs/planning/V2_ROADMAP.md).
+**v1 is complete and security-audited.** The core tracker, the shared per-project authorization layer, and the full MantisBT-parity feature set are built and covered by an automated test suite that builds with zero warnings and runs on Windows, macOS and Linux for every change. AI-assist and email intake are opt-in and off by default. Candidate features for the next round are tracked in [docs/planning/V2_ROADMAP.md](docs/planning/V2_ROADMAP.md).
 
 ---
 

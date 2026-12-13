@@ -1,6 +1,21 @@
 # OpenTrack documentation
 
-Docs are grouped by purpose:
+**The three guides** (KE4CON Engineering Standard layout — `standards/DOCUMENTATION.md`):
+
+- **[published/](published/)** — the finished guides as Word (.docx) and printable PDF:
+  Installation Guide, User Manual, Programming Guide. Generated — never edit by hand.
+- **[installation-guide/](installation-guide/)**, **[user-manual/](user-manual/)**,
+  **[programming-guide/](programming-guide/)** — each guide's source: `chapters/*.json` (the source of
+  truth), its `build.py`, and the generated Markdown copy.
+- **[docs_generators/](docs_generators/)** — the house style (`style.py`) and the PDF maker
+  (`make_pdf.py` + `word_pdf.ps1`, standard templates).
+- **`build_all.py`** — rebuilds everything: `python docs/build_all.py` (`--no-pdf` skips the PDFs;
+  `--check` is the CI drift guard). Final PDFs are built on Windows with Word (Segoe UI is a Windows font).
+- **`build_reader.py`** + `reader.json` — the web manual, built and published to
+  https://ke4con.github.io/OpenTrack/ by `.github/workflows/pages.yml` on every push to `main`.
+- **[CHANGELOG.md](CHANGELOG.md)** — what changed, newest first (hand-written).
+
+Other docs are grouped by purpose:
 
 - **[guides/](guides/)** — operator & user how-to guides:
   - [DEPLOYMENT.md](guides/DEPLOYMENT.md) — install, HTTPS, first admin, backups
