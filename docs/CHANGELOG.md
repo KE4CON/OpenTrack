@@ -8,7 +8,7 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ## 2026-12-12
 
-### A Help section in the menu, and an About page (PR #N)
+### A Help section in the menu, and an About page (PR #43)
 
 - **Help** now appears at the bottom of the left menu for everyone, signed in or not, with three entries:
   **User Manual (online)** (this manual on the web, always current), **What's new** (this change log) and
