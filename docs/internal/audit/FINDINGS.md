@@ -37,6 +37,10 @@ general. Mark ☑ with the standard's version once promoted.
 
 ## Sessions
 
+### 2026-12-14 — Engineering Standard 1.4.1 (PR #44)
+
+Compared the 1.4.0 copy at `3c8f265` with the shared standard. Checked the 12 generated files against `sync_standard.py` output from Engineering-Standards commit `5cca288`. This check covers the standards files only. Application behavior was outside its scope.
+
 ### YYYY-MM-DD — <Method(s), e.g. M1 Multi-Lens + M3 Fuzz> (<who / where / which hardware>)
 Scope: <what was covered — and any cap on it>.
 - ☑ <finding> — fixed in PR #N. Test: <TestClass.TestName>.
