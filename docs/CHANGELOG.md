@@ -6,6 +6,10 @@ notes the pull request (PR) it landed in, so it can always be traced back in the
 
 ---
 
+## 2026-12-19 — Engineering foundation
+
+- Sync 1.4.1 to 1.5.0. Align Codex and Claude with the Full tier. Record review gaps and the proposed recovery exercise in the findings ledger. No runtime changes.
+
 ## 2026-12-14
 
 - **Engineering Standard 1.4.1 (PR #44).** Updated the shared rules from 1.4.0. Before proposing a change, check prior decisions, corrections and commitments. Explain what changed and keep the approved choice until the owner agrees to a replacement.
